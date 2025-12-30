@@ -15,7 +15,7 @@ st.markdown("""
 
 st.title("⚡ Monitor de Subestação")
 
-v_fase_pri = st.number_input("TENSÃO FASE-NEUTRO NO PRIMÁRIO (V)", min_value=0.0, value=7967, step=1.0)
+v_fase_pri = st.number_input("TENSÃO FASE-NEUTRO NO PRIMÁRIO (V)", min_value=0.0, value=7967.0, step=1.0)
 
 if v_fase_pri > 0:
     # --- CÁLCULOS ---
@@ -42,7 +42,7 @@ if v_fase_pri > 0:
     col1.metric("TRAFO (L-L)", f"{v_linha_sec:.1f} V")
     col2.metric("TRAFO (F-N)", f"{v_fase_sec:.1f} V")
 
-    st.subheader("📍 Tensão no Painel QDC baixa tensão (-3%)")
+    st.subheader("📍 Tensão no Painel QDC (-3%)")
     col3, col4 = st.columns(2)
     col3.metric("Linha QDC", f"{v_linha_qdc:.1f} V")
     col4.metric("Fase QDC", f"{v_fase_qdc:.1f} V")
@@ -55,7 +55,7 @@ if v_fase_pri > 0:
         f"🔹 *Saída Trafo:* {v_linha_sec:.1f}V (L-L)\n"
         f"🔹 *No Painel QDC:* {v_linha_qdc:.1f}V (L-L)\n"
         f"🔹 *Status:* {('OK' if abs_desvio < 7 else 'CRÍTICO')}\n\n"
-        f"© Eng Wanderson William"
+        f"© Engenharia Wanderson William"
     )
     
     # Gerando o link de compartilhamento
@@ -71,5 +71,4 @@ if v_fase_pri > 0:
     """, unsafe_allow_html=True)
 
 st.markdown("---")
-
-st.caption("2025 Todos os direitos reservados: Wanderson William")
+st.caption("© 2025 | Wanderson William")
